@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Responsive personal portfolio built with only HTML, CSS, and JavaScript." />
+  <title>Portfolio – Zaid Ali</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121821;
+      --text: #e6ecf2;
+      --muted: #9ab0c4;
+      --brand: #5dd4ff;
+      --brand-2: #9b8cff;
+      --accent: #25d366;
+      --ring: rgba(93, 212, 255, .35);
+      --shadow: 0 10px 24px rgba(0, 0, 0, .35);
+      --radius: 16px;
+    }
+
+    /* Light theme variables */
+    .theme-light {
+      --bg: #f7fbff;
+      --card: #ffffff;
+      --text: #0d1824;
+      --muted: #496170;
+      --brand: #0066ff;
+      --brand-2: #8b5cf6;
+      --accent: #16a34a;
+      --ring: rgba(0, 102, 255, .25);
+      --shadow: 0 10px 24px rgba(0, 0, 0, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 90% -10%, rgba(93,212,255,.07), transparent 60%),
+                  radial-gradient(800px 600px at -10% 10%, rgba(155,140,255,.07), transparent 50%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Utilities */
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    .grid { display: grid; gap: 1rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1rem; border-radius: 999px; border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white; text-decoration: none; font-weight: 600; box-shadow: var(--shadow);
+    }
+    .btn.ghost { background: transparent; color: var(--text); border-color: rgba(255,255,255,.12); }
+    .tag { padding: .35rem .65rem; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--text); font-size: .8rem; }
+    .card { background: rgba(18, 24, 33, .5); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .section { padding: 4.5rem 0; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .75rem 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: .3px; }
+    .brand__logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 16px var(--ring); }
+
+    .nav__links { display: flex; align-items: center; gap: .75rem; }
+    .nav__links a { color: var(--text); text-decoration: none; padding: .5rem .75rem; border-radius: 10px; }
+    .nav__links a:hover { background: rgba(255,255,255,.08); }
+    .nav__right { display: flex; align-items: center; gap: .5rem; }
+
+    /* Mobile nav */
+    .hamburger { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: var(--text); }
+    #mobileMenu { display: none; }
+
+    @media (max-width: 820px) {
+      .nav__links { display: none; }
+      .hamburger { display: inline-grid; place-items: center; }
+      #mobileMenu { position: fixed; inset: 64px 0 auto 0; background: var(--bg); border-top: 1px solid rgba(255,255,255,.08); display: none; }
+      #mobileMenu.open { display: block; }
+      #mobileMenu .container { padding: 1rem 0; }
+      #mobileMenu a { display: block; padding: .9rem 0; border-bottom: 1px dashed rgba(255,255,255,.12); color: var(--text); text-decoration: none; }
+    }
+
+    /* Hero */
+    .hero { padding: 5rem 0 3rem; display: grid; align-items: center; gap: 2rem; grid-template-columns: 1.2fr .8fr; }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.15; margin: 0; }
+    .hero p { color: var(--muted); margin: 1rem 0 1.5rem; }
+    .hero .cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .hero__avatar { justify-self: end; width: min(320px, 80%); aspect-ratio: 1; border-radius: 24px; background: linear-gradient(135deg, var(--brand), transparent 60%), url('WhatsApp Image 2025-08-29 at 15.47.51_7182094a.jpg') center/cover; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.12); }
+
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero__avatar { justify-self: start; width: 56%; } }
+    @media (max-width: 560px) { .hero__avatar { width: 100%; } }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .about p { margin: 0; }
+    .about__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+    .stat { padding: 1rem; text-align: center; }
+    .stat strong { font-size: 1.3rem; display: block; }
+    @media (max-width: 820px) { .about { grid-template-columns: 1fr; } .about__stats { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Skills */
+    /* Grid for skills */
+.accordion-btn {
+  width: 100%;
+  text-align: left;
+  padding: .8rem 1rem;
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: .5rem;
+  transition: background .3s;
+}
+.accordion-btn:hover { opacity: .85; }
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .4s ease;
+  padding: 0 1rem;
+  background: rgba(18,24,33,.5);
+  border-radius: 12px;
+  margin-bottom: .5rem;
+}
+.accordion-content span { display: inline-block; margin: .3rem .5rem; padding: .3rem .6rem; background: rgba(255,255,255,.08); border-radius: 999px; }
+.accordion-item.active .accordion-content { max-height: 500px; padding: .75rem 1rem; }
+
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .project { overflow: hidden; }
+    .project__thumb { aspect-ratio: 16/10; background: #0c1220; position: relative; }
+    .project__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project__body { padding: 1rem; }
+    .project__title { margin: 0; font-size: 1.05rem; }
+    .project__tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+    .project__actions { display: flex; gap: .5rem; margin-top: .75rem; }
+    @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .projects { grid-template-columns: 1fr; } }
+
+    /* Experience */
+    .timeline { position: relative; }
+    .timeline:before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.14); }
+    .item { position: relative; padding-left: 2.5rem; margin-bottom: 1.2rem; }
+    .item:before { content: ""; position: absolute; left: 0; top: .3rem; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow: 0 0 0 4px var(--ring); }
+
+    /* Contact */
+    form { display: grid; gap: .75rem; }
+    input, textarea {
+      width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06); color: var(--text);
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .muted { color: var(--muted); }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2rem 0 4rem; }
+    .footer__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .social { display: flex; gap: .6rem; }
+    .iconbtn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.06); color: var(--text); text-decoration: none; border: 1px solid rgba(255,255,255,.1); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(12px); transition: .6s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    .iconbtn img {
+  width: 60%;   /* fits inside the 40px box */
+  height: 60%;
+  object-fit: contain;
+}
+/* Major Project Section */
+/* Smooth fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+  #chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  #chatbot-header {
+    background: linear-gradient(135deg, #5dd4ff, #9b8cff);
+    color: white;
+    padding: 0.6rem 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  #chatbot-body {
+    background: rgba(18, 24, 33, 0.95);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: none;
+    flex-direction: column;
+    height: 400px;
+  }
+
+  #chatbot-messages {
+    padding: 1rem;
+    height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .message {
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    max-width: 75%;
+    word-wrap: break-word;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: appear 0.4s forwards;
+  }
+
+  @keyframes appear {
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+</style>
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <head>
+  <!-- Existing meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Responsive personal portfolio built with only HTML, CSS, and JavaScript." />
+  <title>Portfolio – Zaid Ali</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-vzZ2xB6ErN0yqC+/b4vOqZ4B+XHg8Fv0+rkN0g0p2q6p2LzKfThJxk6A6z3kVJhZrLb0jD+9N7/EfIPwB1m1lw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true"></div>
+        <span>Zaid</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Right side buttons -->
+      <div class="nav__right">
+        <!-- Theme toggle -->
+        <button id="themeToggle" class="iconbtn" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Hire Me button -->
+        <a class="btn" href="#contact">Hire Me</a>
+
+        <!-- Hamburger menu -->
+        <button id="hamburger" class="hamburger" aria-label="Open menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Menu">
+      <div class="container">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+</body>
+
+
+  <!-- Hero -->
+  <section class="section hero container">
+    <div>
+      <span class="tag">Open to SDE / Frontend roles</span>
+      <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Zaid Ali</span> — I build fast, accessible web apps.</h1>
+      <p class="muted">Front‑end developer with a knack for delightful UX, performance, and clean code. I love TypeScript, React, and CSS architecture.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See Projects</a>
+        <a class="btn ghost" href="2201641550133_Zaid Ali.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+    <div class="hero__avatar" aria-hidden="true"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container grid about card reveal">
+      <div style="padding:1.25rem">
+        <h2>About</h2>
+        <p>I'm a developer focused on building modern, responsive interfaces. I enjoy shipping products that are simple, fast, and accessible. Outside of code, you'll find me exploring design systems and contributing to open‑source.</p>
+      </div>
+      <div class="about__stats">
+        <div class="stat card"><strong>3+ yrs</strong><span class="muted">Experience</span></div>
+        <div class="stat card"><strong>25+</strong><span class="muted">Projects</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+  <div class="container">
+    <h2>Skills</h2>
+
+    <div class="accordion">
+
+      <div class="accordion-item">
+        <button class="accordion-btn">Languages</button>
+        <div class="accordion-content">
+          <span>Python</span>, <span>C</span>, <span>Java</span>, <span>HTML</span>, <span>CSS</span>, <span>SQL</span>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn">Technologies / Frameworks</button>
+        <div class="accordion-content">
+          <span>Node.js</span>, <span>Express.js</span>, <span>MongoDB</span>, <span>PostgreSQL</span>, <span>ReactJS</span>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn">Deployment / Tools</button>
+        <div class="accordion-content">
+          <span>Git</span>, <span>GitHub</span>, <span>Adobe XD</span>, <span>Figma</span>, <span>Firebase</span>, <span>PyTest</span>, <span>Tableau</span>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn">Core Concepts</button>
+        <div class="accordion-content">
+          <span>DSA</span>, <span>Functional Programming</span>, <span>API</span>, <span>Distributed Systems</span>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn">Soft Skills</button>
+        <div class="accordion-content">
+          <span>Data-Driven Decision Making</span>, <span>Team Collaboration</span>, <span>Agile Development</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Projects -->
+<section id="projects" class="section">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="card project reveal">
+        <div class="project__thumb">
+          <img src="b6af6af2-ed7a-4ca3-bfbb-c766aa45356d.png" alt="Dashboard UI screenshot"/>
+        </div>
+        <div class="project__body">
+          <h3 class="project__title">Earthquake Visualizer</h3>
+          <p class="muted">Interactive earthquake tracker built with React, Vite, Tailwind CSS, and React-Leaflet using the USGS Earthquake API.</p>
+          <div class="project__tags">
+            <span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span>
+          </div>
+          <div class="project__actions">
+            <a class="btn" href="https://ev-lake.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <a class="btn ghost" href="https://github.com/codecrafter10/EV" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal">
+        <div class="project__thumb">
+          <img src="hotel-service-management-system-concept-260nw-2524006381.jpg" alt="Dev blog screenshot" />
+        </div>
+        <div class="project__body">
+          <h3 class="project__title">Hotel Management System</h3>
+          <p class="muted">Built REST APIs with JWT auth, preventing 100+ booking conflicts/month.</p>
+          <div class="project__tags">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">React.js</span>
+          </div>
+          <div class="project__actions">
+            <a class="btn" href="https://hotelease-drab.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <a class="btn ghost" href="https://github.com/codecrafter10/HOTELEASE/tree/master" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal">
+        <div class="project__thumb">
+          <img src="1c0501229033399.Y3JvcCwzMzc1LDI2MzksMCww.png" alt="TBF" />
+        </div>
+        <div class="project__body">
+          <h3 class="project__title">Travel Bus Finder</h3>
+          <p class="muted">Developed scalable route search supporting 1000+ concurrent users.</p>
+          <div class="project__tags">
+            <span class="tag">React.js</span><span class="tag">Express.js</span><span class="tag">PostgreSQL</span>
+          </div>
+          <div class="project__actions">
+            <a class="btn" href="https://wander-wheel-finder.lovable.app" target="_blank" rel="noopener">Live</a>
+            <a class="btn ghost" href="https://github.com/codecrafter10/bus-travel-tracker" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- New Project: Air Monitoring System -->
+      <article class="card project reveal">
+        <div class="project__thumb">
+          <img src="applsci-14-05774-g001.png" alt="Air Monitoring System IoT" />
+        </div>
+        <div class="project__body">
+          <h3 class="project__title">Air Monitoring System Using IoT</h3>
+          <p class="muted">Real-time air quality tracking using IoT sensors for pollutants (PM2.5, CO₂, etc.).</p>
+          <div class="project__tags">
+            <span class="tag">Arduino / ESP32</span>
+            <span class="tag">ThingsBoard</span>
+            <span class="tag">React + Tailwind CSS</span>
+          </div>
+          <div class="project__actions">
+            <a class="btn" href="https://air-monitoring-device.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <a class="btn ghost" href="https://github.com/codecrafter10/AIR-MONITORING-DEVICE-/commit/01d0c31ece703fc8930456fb5e096f04916dd99c" target="_blank" rel="noopener">Code</a>
+    </div>
+
+  </div>
+</section>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="container grid" style="grid-template-columns:1fr .9fr; gap: 1.25rem">
+      <div>
+        <h2>Experience</h2>
+        <div class="timeline">
+          <div class="item card reveal">
+            <h3>Ui/Ux project Intern • Thiranex</h3>
+            <p class="muted">May 2025 – June 2025</p>
+            <ul>
+              <li>Built a design system used across 5 products, improving UI consistency.</li>
+              <li>Optimized Core Web Vitals, reducing LCP by 43%.</li>
+            </ul>
+          </div>
+          <div class="item card reveal">
+            <h3>Data Analyst Intern • Accenture </h3>
+            <p class="muted">May 2024 –June 2024</p>
+            <ul>
+              <li>Delivered 3 data solutions, cutting costs by 10+ percent for clients.</li>
+              <li>Managed 2 stakeholders, aligning project scopes with goals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="card" style="padding:1rem">
+        <h3>Certifications
+    
+        </h3>
+        <ul>
+          <li>Earned 5 Infosys Certifications in Python, DBMS, HTML, CSS and
+JavaScript completed 25+ hands-on projects with top scores.</li>
+          <li>Agentblazer Champion 2025 on Salesforce Trailhead.</li>
+          <li>Secured 3rd place in National Science Exhibition, presenting a data-driven
+project among 50+ national competitor.</li>
+          <li> Led College Fest as Sub-Core Head, managing 2,000 attendees.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container grid" style="grid-template-columns: 1.1fr .9fr; gap:1.25rem">
+      <div>
+        <h2>Contact</h2>
+        <p class="muted">Have a project idea or an opportunity? Drop a message — I’ll reply soon.</p>
+        <form class="card" id="contactForm" style="padding:1rem">
+          <label>
+            <span class="muted">Your Name</span>
+            <input required name="name" placeholder="visitor" />
+          </label>
+          <label>
+            <span class="muted">Email</span>
+            <input required type="email" name="email" placeholder="user@example.com" />
+          </label>
+          <label>
+            <span class="muted">Message</span>
+            <textarea required name="message" placeholder="Let's build something great!"></textarea>
+          </label>
+          <button class="btn" type="submit">Send Message</button>
+          <p id="formStatus" class="muted" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="card" style="padding:1rem">
+  <h3>Elsewhere</h3>
+      <p class="muted">Connect with me across the web.</p>
+      <div class="social">
+  <a class="iconbtn" href="https://github.com/codecrafter10" aria-label="GitHub" target="_blank">
+    <img src="download (1).png" alt="GitHub" />
+  </a>
+  <a class="iconbtn" href="https://www.linkedin.com/in/zaid-ali-7a318b337" aria-label="LinkedIn" target="_blank">
+    <img src="download (2)edit.png" alt="LinkedIn" />
+  </a>
+  <a class="iconbtn" href="https://www.hackerrank.com/profile/zaidali_za2635" aria-label="Hackerrank" target="_blank">
+    <img src="download (3).png" alt="Hackerrank" />
+  </a>
+  <a class="iconbtn" href="mailto:zaidali.za2635@gmail.com" aria-label="Email">
+    <img src="download (1).jpeg" alt="Email" />
+  </a>
+  <a class="iconbtn" href="https://www.instagram.com/zaid____ali10?igsh=MWMycHcxbWF6ZTh0dQ==" aria-label="Instagram" target="_blank">
+    <img src="download.jpeg" alt="Instagram" /></a>
+</div>
+</div>
+
+      </div>
+    </div>
+  
+
+
+  </section>
+  <!-- Chatbot Widget -->
+<div id="chatbot">
+  <div id="chatbot-header">Chat with me 💬</div>
+  <div id="chatbot-body">
+    <div id="chatbot-messages"></div>
+    <input type="text" id="chatbot-input" placeholder="Type a question..." />
+  </div>
+</div>
+
+  <footer>
+    <div class="container footer__row">
+      <small class="muted">© <span id="year"></span> zaid_ali. All rights reserved.</small>
+      <a class="btn ghost" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Mobile Menu =====
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerBtn = document.getElementById('hamburger');
+    hamburgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+    // ===== Theme Toggle =====
+    const themeToggle = document.getElementById('themeToggle');
+
+// Set initial icon based on saved theme
+const saved = localStorage.getItem('theme');
+if (saved === 'light') {
+  document.body.classList.add('theme-light');
+  themeToggle.textContent = '🌞';
+} else {
+  themeToggle.textContent = '🌙';
+}
+
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('theme-light');
+  const isLight = document.body.classList.contains('theme-light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+  // Update icon
+  themeToggle.textContent = isLight ? '🌞' : '🌙';
+});
+
+
+    // ===== Year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Animated Skill Meters =====
+    const meters = document.querySelectorAll('.meter > i');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target; const width = el.style.getPropertyValue('--w') || '85%';
+          el.animate([{width: '0%'}, {width}], {duration: 900, fill: 'forwards', easing: 'ease-out'});
+          io.unobserve(el);
+        }
+      });
+    }, {threshold: 0.4});
+    meters.forEach(m => io.observe(m));
+
+    // ===== Reveal on Scroll =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show');
+          io2.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.25});
+    revealEls.forEach(el=>io2.observe(el));
+
+    // ===== Contact Form (no backend) =====
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      statusEl.textContent = 'Sending…';
+      setTimeout(()=>{
+        statusEl.textContent = 'Thanks, '+ data.name + '! Your message has been queued.';
+        form.reset();
+      }, 800);
+    });
+
+    // ===== Accordion for Skills Section =====
+    const accBtns = document.querySelectorAll('.accordion-btn');
+    accBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+const chatbotHeader = document.getElementById('chatbot-header');
+  const chatbotBody = document.getElementById('chatbot-body');
+  const messagesEl = document.getElementById('chatbot-messages');
+  const inputEl = document.getElementById('chatbot-input');
+
+  chatbotHeader.addEventListener('click', () => {
+    chatbotBody.style.display = chatbotBody.style.display === 'flex' ? 'none' : 'flex';
+  });
+
+  const cleverResponses = {
+    hi: [
+      "Hey there! Ready to explore some code magic? ✨",
+      "Hello! Did someone summon the coding wizard? 🧙‍♂️",
+      "Hi! I was just debugging my life… oh, you're here! 😄"
+    ],
+    hello: [
+      "Howdy! Ready for some frontend wizardry? 🪄",
+      "Hello! You're just in time for some epic coding fun! 🚀"
+    ],
+    skills: [
+      "I wield Python, Java, C, HTML, CSS, SQL… basically a full-stack samurai! ⚔️",
+      "My skills include React spells, Node potions, and CSS charms. 💻✨",
+      "I can code faster than coffee kicks in ☕💨"
+    ],
+    projects: [
+      "I've built projects that actually do cool things 😎 Check the Projects section!",
+      "From earthquake visualizers to IoT air monitors, my projects are your next inspiration! 🌟"
+    ],
+    contact: [
+      "Drop me an email at zaidali.za2635@gmail.com or ping me on LinkedIn! 📬",
+      "Want to collaborate? Let's make some magic! ✨ Email me!"
+    ],
+    joke: [
+      "Why do programmers prefer dark mode? Because light attracts bugs! 🐛",
+      "I would tell you a UDP joke… but you might not get it. 😆"
+    ],
+    default: [
+      "Hmm… I don’t have a response for that yet 😅 Try asking about skills, projects, or say 'hi'!",
+      "Interesting… Can you rephrase that? 🤔",
+      "I’m still learning new tricks! Ask me about skills or projects! 💡"
+    ]
+  };
+
+  inputEl.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && inputEl.value.trim() !== '') {
+      const userText = inputEl.value.trim();
+      addMessage(userText, 'user');
+      inputEl.value = '';
+
+      setTimeout(() => {
+        const key = userText.toLowerCase();
+        const possibleResponses = cleverResponses[key] || cleverResponses['default'];
+        const botText = possibleResponses[Math.floor(Math.random() * possibleResponses.length)];
+        addMessage(botText, 'bot');
+      }, 500 + Math.random() * 500); // random typing delay
+    }
+  });
+
+  function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = 'message ' + sender;
+    msg.textContent = text;
+    messagesEl.appendChild(msg);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = 'message ' + sender;
+    msg.textContent = text;
+    messagesEl.appendChild(msg);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
